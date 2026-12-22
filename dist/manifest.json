@@ -1,0 +1,45 @@
+{
+  "id": "quick-tone",
+  "name": "快速调图",
+  "description": "曲线、亮度/对比度与 USM 锐化，实时叠加预览",
+  "version": "1.2.2",
+  "author": "Local",
+  "minimum_core_version": "0.9.7",
+  "icon": "icon.png",
+  "contributes": {
+    "commands": [
+      {
+        "command": "quick-tone",
+        "title": "快速调图 · 曲线 / 亮度对比度 / 锐化",
+        "kind": "window",
+        "entry": "index.html",
+        "icon": {
+          "light": "context-menu.png",
+          "dark": "context-menu.png"
+        },
+        "window": {
+          "width": 1120,
+          "height": 750,
+          "min_width": 820,
+          "min_height": 650,
+          "resizable": true,
+          "movable": true,
+          "modal": false
+        },
+        "file_types": [
+          "image/jpeg",
+          "image/png",
+          "image/webp"
+        ]
+      }
+    ],
+    "context_menus": [
+      {
+        "command": "quick-tone",
+        "location": "entry_list",
+        "when": "has_selection"
+      }
+    ]
+  }
+}
+

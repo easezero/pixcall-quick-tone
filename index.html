@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>快速调图</title>
+<link rel="stylesheet" href="style.css">
+<header><img draggable="false" src="icon.png" width="18" height="18"><strong title="按住拖动窗口">快速调图</strong><div id="documents"></div><span id="size"></span>
+<input type="file" id="files" hidden multiple accept="image/png,image/jpeg,image/webp">
+<button id="open" title="打开图片 (Ctrl+O)">＋ 打开</button><button id="close" title="关闭工具 (Esc)" aria-label="关闭工具">×</button></header>
+<main><section><div id="stage"><canvas id="photo"></canvas><div id="drop" hidden>松开以新建图片标签页</div><div id="loading" role="status"><i></i><span id="phase">正在启动快速调图…</span><button hidden id="retry">重试</button></div></div>
+<div class="bar"><button id="fit" class="active">适应窗口</button><button id="actual">100%</button><span class="fill"></span>
+<button id="compare">按住看原图</button><label><input type="checkbox" id="preview" checked> 预览</label></div></section>
+<aside><nav><button class="active">曲线</button><button>亮度 / 对比度</button><button>锐化</button></nav>
+<article><div class="line"><select id="channel"><option>RGB</option><option>红</option><option>绿</option><option>蓝</option></select>
+<select id="preset"><option>线性</option><option>中等对比</option><option>提亮暗部</option><option>压低高光</option><option disabled>自定义</option></select></div>
+<canvas width="540" height="540" id="graph"></canvas>
+<div id="levels"><button id="black" aria-label="黑场" role="slider"></button><button id="white" aria-label="白场" role="slider"></button></div>
+<div class="line"><label>输入 <input type="number" id="input" min="0" max="255"></label><label>输出 <input type="number" id="output" min="0" max="255"></label></div>
+<p>拖动三角调黑白场，双击复位。右键删点。</p></article>
+<article hidden><h3>亮度 / 对比度</h3></article>
+<article hidden><h3>USM 锐化</h3></article>
+<div class="line bottom"><label><input id="enabled" type="checkbox" checked> 启用</label><button id="clear">重置当前</button><button id="reset">重置全部</button></div></aside></main>
+<footer><span id="status" role="status">正在读取图片…</span><button id="copy" disabled>复制图像</button><button id="replace" disabled>覆盖原图…</button><button id="save" disabled>保存副本</button></footer>
+<dialog id="discard"><form method="dialog"><h3>放弃未保存的调整？</h3><p id="warning"></p><div class="line"><button value="cancel" autofocus>继续编辑</button><button value="discard">放弃并关闭</button></div></form></dialog>
+<script defer src="app.js"></script></html>

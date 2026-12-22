@@ -1,0 +1,23 @@
+{
+  "name": "pixcall-quxian",
+  "version": "1.2.2",
+  "description": "Pixcall 快速调图 · 曲线、亮度与对比度、USM 锐化",
+  "scripts": {
+    "test": "node test.js",
+    "build": "node build.js",
+    "bench": "node bench.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "pixcall": "^0.2.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "private": true
+}
